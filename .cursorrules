@@ -1,0 +1,86 @@
+# Zapier Leadtime Integration
+
+## Projekt-Kontext
+Dies ist eine Zapier Integration für Leadtime ERP (https://leadtime.app).
+Die Integration wird 1:1 von der fertigen n8n Community Node portiert.
+
+## Referenz-Code (n8n Vorlage)
+- Lokaler Pfad: ~/projects/n8n-nodes-leadtime
+- Haupt-Logik: nodes/Leadtime/Leadtime.node.ts
+- Credentials: credentials/LeadtimeApi.credentials.ts
+
+## Tech Stack
+- Zapier Platform CLI v18
+- Node.js 18+
+- JavaScript (kein TypeScript)
+
+## API Details
+- Base URL: https://leadtime.app/api/public
+- Auth: Bearer Token (Header: Authorization: Bearer <token>)
+- Docs: https://leadtime.app/api/public/docs
+
+## Konzept-Mapping n8n → Zapier
+
+| n8n | Zapier | Datei-Location |
+|-----|--------|----------------|
+| GET Operation | Search | searches/<resource>/<action>.js |
+| POST/PUT/DELETE | Action | creates/<resource>/<action>.js |
+| loadOptions() | dynamic inputFields | Inline in Action/Search |
+| execute() | perform() | Inline in Action/Search |
+
+## Code-Patterns
+
+### Action Template
+```javascript
+const perform = async (z, bundle) => {
+  const response = await z.request({
+    method: 'POST',
+    url: 'https://leadtime.app/api/public/<endpoint>',
+    body: bundle.inputData,
+  });
+  return response.data;
+};
+
+module.exports = {
+  key: '<resource>_<action>',
+  noun: '<Resource>',
+  display: {
+    label: '<Action> <Resource>',
+    description: '<Description>',
+  },
+  operation: {
+    inputFields: [],
+    perform,
+  },
+};
+```
+
+### Search Template
+```javascript
+const perform = async (z, bundle) => {
+  const response = await z.request({
+    url: 'https://leadtime.app/api/public/<endpoint>',
+    params: bundle.inputData,
+  });
+  return response.data;
+};
+
+module.exports = {
+  key: '<resource>_find',
+  noun: '<Resource>',
+  display: {
+    label: 'Find <Resource>',
+    description: 'Finds resources based on filters.',
+  },
+  operation: {
+    inputFields: [],
+    perform,
+  },
+};
+```
+
+## Zapier Docs
+- CLI: https://github.com/zapier/zapier-platform/tree/main/packages/cli
+- Schema: https://github.com/zapier/zapier-platform/blob/main/packages/schema/docs/build/schema.md
+- Best Practices: https://platform.zapier.com/docs/advanced
+

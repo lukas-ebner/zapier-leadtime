@@ -1,0 +1,30 @@
+{
+  "name": "zapier-leadtime",
+  "version": "1.0.5",
+  "description": "Zapier integration for Leadtime ERP",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --testTimeout=10000",
+    "validate": "zapier validate",
+    "push": "zapier push"
+  },
+  "keywords": [
+    "zapier",
+    "leadtime",
+    "erp",
+    "project-management"
+  ],
+  "author": "Lukas Ebner <lukas@leadtime.de>",
+  "license": "MIT",
+  "dependencies": {
+    "zapier-platform-core": "18.0.6"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "zapier-platform-cli": "^18.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
